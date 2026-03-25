@@ -1,12 +1,7 @@
 from curses import curs_set
 import pymysql
 
-conn = pymysql.connect(
-    host="*",
-    user="root",
-    password="*",
-    database="*"
-)
+conn = pymysql.connect(host="*", user="root", password="*", database="*")
 
 cursor = conn.cursor()
 
@@ -28,9 +23,9 @@ cursor = conn.cursor()
 # for row in rows:
 #     print(row)
 
+
 class User:
-    def __init__(self,id,username,phone,status,
-    create_time,update_time) :
+    def __init__(self, id, username, phone, status, create_time, update_time):
         self.id = id
         self.username = username
         self.phone = phone
@@ -41,7 +36,10 @@ class User:
     def __str__(self):
         return f"User(id={self.id},username={self.username},phone={self.phone},status={self.status},create_time={self.create_time.strftime('%Y-%m-%d %H:%M:%S')},update_time={self.update_time.strftime('%Y-%m-%d %H:%M:%S')})"
 
-cursor.execute('SELECT id, username, phone, status, create_time, update_time FROM user ORDER BY create_time DESC, username ASC')
+
+cursor.execute(
+    "SELECT id, username, phone, status, create_time, update_time FROM user ORDER BY create_time DESC, username ASC"
+)
 rows = cursor.fetchall()
 users = [User(*row) for row in rows]
 for user in users:
